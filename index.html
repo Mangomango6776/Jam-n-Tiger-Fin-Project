@@ -1,48 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <title>Jam'n Tiger's Festival</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Kameron:wght@600&family=Kanchenjunga:wght@700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Inter:wght@900&family=Kameron:wght@600&family=Readex+Pro:wght@400;700&family=Red+Rose&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Red bar at the top: logo on the left, menu in the middle, "More" on the right -->
   <header class="site-header">
-    <a class="logo" href="index.html">
-      <img src="images/logo.png" alt="Jam'n Tiger logo">
-    </a>
+    <p class="tour-dates">★TOUR DATES: JUNE 1-4, 16-20, 2027★</p>
 
     <nav class="main-nav">
-      <ul class="nav-list">
-        <li><a class="nav-link" href="tickets-merch.html">Passes</a></li>
-        <li><a class="nav-link" href="lineup-vendors.html">Lineup</a></li>
-      </ul>
-    </nav>
+      <div class="nav-side">
+        <ul class="nav-list nav-list-left">
+          <li><a class="nav-link" href="passes.html">Passes</a></li>
+          <li><a class="nav-link" href="lineup.html">Schedule</a></li>
+        </ul>
+      </div>
 
-    <a class="nav-link more-link" href="about.html">More</a>
+      <a href="index.html">
+        <img class="logo" src="images/logo.png" alt="Jam'n Tiger logo">
+      </a>
+
+      <div class="nav-side">
+        <ul class="nav-list nav-list-right">
+          <li><a class="nav-link" href="map.html">Plan</a></li>
+          <li>
+            <details class="other-menu">
+              <summary class="other-button">Other</summary>
+              <ul class="other-list">
+                <li><a class="other-link" href="lineup.html">Lineup</a></li>
+                <li><a class="other-link" href="merch.html">Merch</a></li>
+                <li><a class="other-link" href="credits.html">Credits</a></li>
+                <li><a class="other-link" href="about.html">About</a></li>
+                <li><a class="other-link" href="map.html">Map</a></li>
+                <li><a class="other-link" href="policy.html">Policy</a></li>
+                <li><a class="other-link" href="security.html">Security</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </nav>
   </header>
 
   <main>
-    <article class="home">
+    <article>
 
+      <!-- Four big boxes: two rows, each with one color box and one photo -->
       <section class="hero">
-        <h1 class="date-box">June 1-13, 16-25, 2027</h1>
-        <img class="hero-photo" src="images/hero.jpg" alt="People relaxing on a grassy field near a tent at sunset">
+        <div class="hero-row">
+          <div class="hero-box hero-red">
+            <h1 class="hero-red-title">Hosting Artists Big &amp; Small</h1>
+          </div>
+          <img class="hero-photo" src="images/hero-field.jpg" alt="Festival tent in a field at sunset">
+        </div>
+
+        <div class="hero-row">
+          <img class="hero-photo" src="images/hero-flags.jpg" alt="Sun shining through festival flags">
+          <div class="hero-box hero-yellow">
+            <h2 class="hero-yellow-title">Held in MKE</h2>
+          </div>
+        </div>
       </section>
 
-      <section class="slogan-row">
-        <img class="star" src="images/star.svg" alt="">
-        <p class="slogan">“Jam like a tiger”</p>
-        <img class="star" src="images/star.svg" alt="">
+      <section class="quote-banner">
+        <p class="quote-text">“Jam like a tiger!”</p>
       </section>
 
-      <section class="preview">
-        <img class="bunting-photo" src="images/bunting.jpg" alt="Festival tents and flag banners at sunset">
-        <a class="map-preview" href="parking-layout.html"></a>
+      <section class="who-are-we">
+        <h2 class="who-title">Who are we?</h2>
+        <p class="who-text">Jam’n Tiger is a collective that seeks to spotlight Asian American musicians and artists.</p>
+      </section>
+
+      <!-- Three full-width color bands, each with a photo and a headline -->
+      <section class="band band-navy">
+        <img class="band-photo photo-outline" src="images/crowd-hands.jpg" alt="Crowd making a heart with their hands">
+        <h2 class="band-title band-title-yellow">No Matter<br>Big or Small</h2>
+      </section>
+
+      <section class="band band-red">
+        <img class="band-photo" src="images/crowd-lights.jpg" alt="Crowd with raised hands under stage lights">
+        <h2 class="band-title band-title-navy band-title-right">We bring<br>Asian Artists</h2>
+      </section>
+
+      <section class="band band-yellow">
+        <img class="band-photo" src="images/stage.jpg" alt="Performer on stage in front of a crowd">
+        <h2 class="band-title band-title-navy">Into the Spotlight</h2>
+      </section>
+
+      <section class="more">
+        <a class="more-button" href="about.html">
+          <span class="more-normal">Lookin’ for more?</span>
+          <span class="more-hover">We got you!</span>
+        </a>
       </section>
 
     </article>

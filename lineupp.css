@@ -1,0 +1,903 @@
+/* ---------- Basics ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  /* Colors from the Figma design. Use them anywhere with var(--name) */
+  --beige: #eae2d7;
+  --navy: #2a324b;
+  --red: #cc3300;
+  --yellow: #fac05e;
+  --dark-blue: #182f76;
+  --button-blue: #006cbf;
+  --button-orange: #ff5400;
+  --white: #ffffff;
+  --black: #000000;
+
+  margin: 0;
+  background-color: var(--beige);
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+
+/* ---------- Header: tour dates bar ---------- */
+
+.tour-dates {
+  background-color: var(--navy);
+  color: var(--white);
+  font-family: "Red Rose", serif;
+  font-weight: 700;
+  font-size: 35px;
+  line-height: 44px;
+  text-align: center;
+  padding: 52px 0 8px 0;
+}
+
+
+/* ---------- Header: navigation ---------- */
+
+.main-nav {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+/* The left and right halves each get the double line underneath */
+.nav-side {
+  flex: 1;
+  margin-top: 22px;
+  padding-bottom: 12px;
+  border-bottom: 9px solid var(--black);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 87px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--black);
+  list-style: none;
+}
+
+.nav-list-left {
+  padding-left: 38px;
+}
+
+.nav-list-right {
+  justify-content: flex-end;
+  padding-right: 66px;
+}
+
+.logo {
+  display: block;
+  width: 107px;
+  margin: 0 20px;
+}
+
+.nav-link {
+  padding: 0 30px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  font-weight: 700;
+}
+
+
+/* ---------- Header: "Other" dropdown ---------- */
+
+.other-menu {
+  position: relative;
+}
+
+/* The "Other" and "Cart" buttons share the same pill look */
+.other-button,
+.cart-button {
+  /* display: block also hides the little default triangle */
+  display: block;
+  width: 163px;
+  height: 72px;
+  background-color: var(--navy);
+  border: none;
+  border-radius: 21px;
+  color: var(--white);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  line-height: 72px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.other-button:hover,
+.cart-button:hover {
+  background-color: var(--red);
+}
+
+/* Stay red while the menu is open */
+.other-menu[open] .other-button {
+  background-color: var(--red);
+}
+
+.other-list {
+  position: absolute;
+  top: 84px;
+  right: 0;
+  z-index: 10;
+  width: 260px;
+  padding: 15px 0;
+  background-color: var(--beige);
+  border: 3px solid var(--black);
+  border-radius: 21px;
+  list-style: none;
+}
+
+.other-link {
+  display: block;
+  padding: 0 30px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 40px;
+  line-height: 60px;
+  text-decoration: none;
+}
+
+.other-link:hover {
+  font-weight: 700;
+}
+
+
+/* ---------- Hero: four big boxes ---------- */
+
+.hero {
+  margin-top: 64px;
+  padding: 0 16px;
+}
+
+.hero-row {
+  display: flex;
+}
+
+.hero-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  height: 500px;
+  border-radius: 50px;
+}
+
+.hero-photo {
+  width: 50%;
+  height: 500px;
+  border-radius: 50px;
+  object-fit: cover;
+}
+
+.hero-red {
+  padding: 0 50px;
+  background-color: var(--red);
+}
+
+.hero-yellow {
+  padding: 0 60px;
+  background-color: var(--yellow);
+}
+
+.hero-red-title {
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 95px;
+  line-height: 115px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hero-yellow-title {
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 120px;
+  line-height: 145px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+
+/* ---------- Quote banner ---------- */
+
+.quote-banner {
+  margin-top: 142px;
+  padding: 8px 0;
+  background-color: var(--dark-blue);
+}
+
+.quote-text {
+  color: var(--white);
+  font-family: "Kameron", serif;
+  font-weight: 600;
+  font-size: 65px;
+  line-height: 77px;
+  text-align: center;
+}
+
+
+/* ---------- Who are we? ---------- */
+
+.who-are-we {
+  padding: 30px 120px 78px 120px;
+}
+
+.who-title {
+  color: var(--yellow);
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 150px;
+  line-height: 287px;
+  text-align: center;
+  /* Thin black outline around the letters */
+  -webkit-text-stroke: 1px var(--black);
+}
+
+.who-text {
+  color: var(--black);
+  font-family: "Kameron", serif;
+  font-weight: 600;
+  font-size: 50px;
+  line-height: 59px;
+  text-align: center;
+}
+
+
+/* ---------- Color bands with photos ---------- */
+
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  padding: 50px 0;
+}
+
+.band-navy {
+  background-color: var(--navy);
+}
+
+.band-red {
+  /* Flips the order so the headline is on the left and photo on the right */
+  flex-direction: row-reverse;
+  gap: 110px;
+  background-color: var(--red);
+}
+
+.band-yellow {
+  background-color: var(--yellow);
+}
+
+.band-photo {
+  width: 613px;
+  height: 573px;
+  border-radius: 42px;
+  object-fit: cover;
+}
+
+.photo-outline {
+  border: 2px solid var(--white);
+}
+
+.band-title {
+  width: 630px;
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 120px;
+  line-height: 145px;
+}
+
+.band-title-yellow {
+  color: var(--yellow);
+}
+
+.band-title-navy {
+  color: var(--navy);
+}
+
+.band-title-right {
+  width: 576px;
+  line-height: 120px;
+  text-align: right;
+}
+
+
+/* ---------- "Lookin' for more?" button ---------- */
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding: 202px 0 141px 0;
+}
+
+.more-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 495px;
+  height: 96px;
+  background-color: var(--button-blue);
+  border-radius: 18px;
+  color: var(--white);
+  font-family: "Bree Serif", serif;
+  font-size: 50px;
+  text-decoration: none;
+}
+
+.more-button:hover {
+  background-color: var(--button-orange);
+}
+
+/* The "We got you!" words are hidden until the button is hovered */
+.more-hover {
+  display: none;
+}
+
+.more-button:hover .more-normal {
+  display: none;
+}
+
+.more-button:hover .more-hover {
+  display: inline;
+}
+
+
+/* =====================================================
+   PASSES & MERCH PAGE
+   ===================================================== */
+
+/* Hides the parts of the starbursts that stick out past the edge of the page */
+.page-content {
+  overflow: hidden;
+}
+
+
+/* ---------- Banner ---------- */
+
+.page-banner {
+  margin-top: 28px;
+  padding: 31px 0 68px 0;
+  background-color: var(--yellow);
+}
+
+.banner-wrap {
+  position: relative;
+}
+
+.banner-image {
+  display: block;
+  width: 100%;
+  height: 381px;
+  object-fit: cover;
+}
+
+/* Centers the title on top of the photo */
+.banner-title {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  color: var(--yellow);
+  font-family: "Red Rose", serif;
+  font-weight: 700;
+  font-size: 150px;
+  line-height: 105px;
+  text-align: center;
+  -webkit-text-stroke: 1px var(--black);
+}
+
+
+/* ---------- Starbursts (decoration) ---------- */
+
+.starburst {
+  position: absolute;
+  width: 295px;
+}
+
+/* Positions inside the General Admission section */
+.burst-blue-left {
+  top: -112px;
+  left: -95px;
+}
+
+.burst-orange-right {
+  top: 68px;
+  right: -129px;
+}
+
+.burst-purple-left {
+  top: 872px;
+  left: -112px;
+}
+
+.burst-blue-right {
+  top: 1437px;
+  right: -105px;
+}
+
+/* Positions inside the VIP panel */
+.burst-orange-left {
+  top: 1076px;
+  left: -162px;
+}
+
+.burst-purple-right {
+  top: 1485px;
+  right: -129px;
+}
+
+
+/* ---------- Section titles ---------- */
+
+.section-title {
+  margin-bottom: 22px;
+  color: var(--navy);
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  font-size: 75px;
+  line-height: 94px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.vip-panel .section-title {
+  margin-bottom: 7px;
+}
+
+
+/* ---------- General Admission section ---------- */
+
+.general-section {
+  position: relative;
+  padding: 189px 0 24px 0;
+}
+
+
+/* ---------- Pass cards ---------- */
+
+.pass-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0 auto;
+  border-radius: 93px;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  font-size: 60px;
+  line-height: 75px;
+}
+
+.card-general {
+  width: 1060px;
+  min-height: 663px;
+  margin-bottom: 44px;
+  padding: 50px 49px 39px 72px;
+  background-color: var(--yellow);
+  color: var(--navy);
+}
+
+.card-pack {
+  width: 1060px;
+  min-height: 559px;
+  padding: 85px 49px 50px 72px;
+  background-color: var(--yellow);
+  color: var(--navy);
+}
+
+.card-vip {
+  width: 1100px;
+  min-height: 648px;
+  margin-bottom: 75px;
+  padding: 50px 96px 40px 100px;
+  background-color: #839788;
+  color: var(--white);
+}
+
+.card-vip-pack {
+  width: 1100px;
+  min-height: 661px;
+  margin-bottom: 126px;
+  padding: 50px 96px 47px 100px;
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.pass-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.pass-list {
+  margin: 0;
+  padding-left: 60px;
+}
+
+.pass-card strong {
+  font-weight: 700;
+}
+
+.pass-footer {
+  display: flex;
+  align-items: center;
+}
+
+.pass-note {
+  margin-left: 90px;
+  font-size: 45px;
+  line-height: 60px;
+}
+
+.add-button {
+  display: block;
+  width: 249px;
+  height: 94px;
+  margin-left: auto;
+  background-color: var(--navy);
+  border: none;
+  border-radius: 54px;
+  color: var(--white);
+  cursor: pointer;
+  font-family: "Readex Pro", sans-serif;
+  font-weight: 400;
+  font-size: 35px;
+  line-height: 94px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.add-button-orange {
+  background-color: var(--button-orange);
+}
+
+
+/* ---------- VIP panel (gradient) ---------- */
+
+.vip-panel {
+  position: relative;
+  margin: 0 50px 80px 50px;
+  padding: 76px 0 270px 0;
+  /* Starts see-through at the top and fades into navy at the bottom */
+  background: linear-gradient(rgba(158, 0, 89, 0), var(--navy));
+  border-radius: 58px;
+}
+
+
+/* ---------- Merch ---------- */
+
+.merch {
+  padding: 0 76px;
+}
+
+.merch-title {
+  margin: 0 0 28px 14px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 63px;
+}
+
+.merch-row {
+  display: flex;
+  justify-content: center;
+  gap: 121px;
+}
+
+.merch-item {
+  width: 571px;
+}
+
+.merch-photo {
+  display: block;
+  width: 571px;
+  height: 571px;
+  border: 4px solid var(--black);
+  border-radius: 44px;
+  object-fit: cover;
+}
+
+.merch-name {
+  margin-top: 28px;
+  padding-left: 16px;
+  color: var(--white);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.merch-price {
+  margin-top: 44px;
+  padding-left: 16px;
+  color: var(--white);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  line-height: 44px;
+}
+
+
+/* ---------- Cart pop-up ---------- */
+
+/* The browser hides this box until the Cart button is clicked,
+   so don't add a "display" rule here or it will always show. */
+.cart-popup {
+  /* Places the pop-up just under the Cart button */
+  top: 234px;
+  right: 66px;
+  bottom: auto;
+  left: auto;
+  margin: 0;
+  width: 667px;
+  padding: 50px 33px 47px 33px;
+  background-color: var(--beige);
+  border: 3px solid var(--black);
+  border-radius: 21px;
+  font-family: "Readex Pro", sans-serif;
+}
+
+/* The blue card with the star */
+.cart-item {
+  display: flex;
+  align-items: center;
+  height: 245px;
+  padding-left: 27px;
+  background-color: var(--button-blue);
+  border-radius: 30px;
+}
+
+.cart-star {
+  width: 148px;
+  height: 148px;
+}
+
+.cart-item-text {
+  margin-left: 52px;
+  color: var(--beige);
+}
+
+.cart-item-name {
+  font-weight: 700;
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.cart-item-detail {
+  font-size: 30px;
+  line-height: 38px;
+}
+
+/* Subtotal row with a line above and below */
+.cart-subtotal {
+  display: flex;
+  align-items: center;
+  width: 582px;
+  margin-top: 29px;
+  padding: 8px 20px 10px 6px;
+  border-top: 1px solid var(--black);
+  border-bottom: 1px solid var(--black);
+  color: var(--navy);
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.subtotal-label {
+  font-weight: 700;
+}
+
+.subtotal-price {
+  margin-left: auto;
+  margin-right: 39px;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 171px;
+  height: 64px;
+  padding: 0 18px;
+  border: 1px solid var(--black);
+  border-radius: 54px;
+  color: var(--black);
+}
+
+.quantity-button {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+/* The two pill buttons at the bottom */
+.cart-buttons {
+  display: flex;
+  gap: 44px;
+  margin: 26px 0 0 6px;
+}
+
+.view-bag-button,
+.checkout-button {
+  display: block;
+  width: 250px;
+  height: 94px;
+  border-radius: 54px;
+  font-size: 35px;
+  line-height: 94px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.view-bag-button {
+  background-color: var(--white);
+  color: var(--navy);
+}
+
+.checkout-button {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+
+/* =====================================================
+   LINEUP PAGE
+   ===================================================== */
+
+/* ---------- Title band ---------- */
+
+.lineup-title-band {
+  margin-top: 28px;
+  padding: 34px 0;
+  background-color: var(--navy);
+}
+
+.lineup-title {
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 95px;
+  line-height: 150px;
+  text-align: center;
+}
+
+/* Only the word LINEUP uses a different font than the stars */
+.lineup-title-word {
+  font-family: "Red Rose", serif;
+  font-weight: 700;
+}
+
+
+/* ---------- Gradient sections ---------- */
+
+/* Starts navy at the top and fades into the beige page color.
+   The in-between colors are Figma's orange tint, already blended with the beige. */
+.day-section {
+  margin: 130px 50px 0 50px;
+  padding-top: 128px;
+  background: linear-gradient(#2a324b 0, #826460 287px, #bf927e 574px, #e2bca6 861px, #eae2d7 1148px);
+  border-radius: 58px;
+}
+
+/* Starts beige and fades into navy at the bottom */
+.after-section {
+  margin: 76px 50px 85px 50px;
+  padding: 199px 0 298px 0;
+  background: linear-gradient(#eae2d7 0%, #c5c3c7 25%, #989bab 50%, #656b81 75%, #2a324b 100%);
+  border-radius: 58px;
+}
+
+
+/* ---------- One lineup block (title, week, headliner, artists) ---------- */
+
+.lineup-block {
+  text-align: center;
+}
+
+.block-title {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 80px;
+  line-height: 97px;
+}
+
+.block-week {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 65px;
+  line-height: 79px;
+}
+
+.block-week strong {
+  font-weight: 900;
+}
+
+.headliner {
+  font-family: "Readex Pro", sans-serif;
+  font-weight: 500;
+  font-size: 65px;
+  line-height: 81px;
+}
+
+.artist-list {
+  margin: 25px auto 0 auto;
+  font-family: "Readex Pro", sans-serif;
+  font-weight: 400;
+  font-size: 55px;
+  line-height: 75px;
+  text-align: justify;
+}
+
+
+/* ---------- Each block's own colors and spacing ---------- */
+
+.block-day-one {
+  color: var(--yellow);
+}
+
+.block-day-one .headliner {
+  margin-top: 51px;
+  color: var(--black);
+}
+
+.block-day-one .artist-list {
+  width: 1100px;
+  font-size: 50px;
+  line-height: 68px;
+  color: var(--black);
+}
+
+.block-day-two {
+  margin-top: 188px;
+  color: var(--navy);
+}
+
+.block-day-two .headliner {
+  margin-top: 55px;
+}
+
+.block-day-two .artist-list {
+  width: 1032px;
+}
+
+.block-after-one {
+  color: var(--red);
+}
+
+.block-after-one .headliner {
+  margin-top: 39px;
+}
+
+.block-after-one .artist-list {
+  width: 1067px;
+}
+
+.block-after-two {
+  margin-top: 179px;
+  color: var(--yellow);
+}
+
+.block-after-two .headliner {
+  margin-top: 70px;
+}
+
+.block-after-two .artist-list {
+  width: 1033px;
+}

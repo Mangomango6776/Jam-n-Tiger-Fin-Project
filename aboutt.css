@@ -1,0 +1,24 @@
+html
+
+{
+  box-sizing: border-box;
+}
+
+body {
+  --beige: #eae2d7;
+  --navy: #2a324b;
+  --red: #cc3300;
+  --yellow: #fac05e;
+  --dark-blue: #182f76;
+  --button-blue: #006cbf;
+  --button-orange: #ff5400;
+  --white: #ffffff;
+  --black: #000000;
+
+  margin: 0;
+  background-color: var(--beige);
+}
+
+h1, h2, p, ul {
+  margin: 0;
+}

@@ -1,172 +1,352 @@
-/* ---------- Colors (from the Figma design) ---------- */
+/* ---------- Basics ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
 body {
+  /* Colors from theFigma design. Use them anywhere with var(--name) */
+  --beige: #eae2d7;
+  --navy: #2a324b;
   --red: #cc3300;
   --yellow: #fac05e;
-  --navy: #182f76;
-  --blue: #006cbf;
-  --orange: #ff5400;
-  --cream: #eae2d7;
-  --white: #f5f5f5;
-  --gray: #d9d9d9;
+  --dark-blue: #182f76;
+  --button-blue: #006cbf;
+  --button-orange: #ff5400;
+  --white: #ffffff;
+  --black: #000000;
 
   margin: 0;
-  background-color: var(--cream);
-  font-family: "Inter", sans-serif;
+  background-color: var(--beige);
 }
 
-/* ---------- Header ---------- */
-.site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-sizing: border-box;
-  height: 289px;
-  padding: 20px 64px 0 64px;
-  background-color: var(--red);
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+h1, h2, p, ul {
+  margin: 0;
 }
 
-/* Yellow square holding the logo */
-.logo {
+
+/* ---------- Header: tour dates bar ---------- */
+
+.tour-dates {
+  background-color: var(--navy);
+  color: var(--white);
+  font-family: "Red Rose", serif;
+  font-size: 35px;
+  line-height: 44px;
+  text-align: center;
+  padding: 52px 0 8px 0;
+}
+
+
+/* ---------- Header: navigation ---------- */
+
+.main-nav {
   display: flex;
-  justify-content: center;
   align-items: flex-start;
-  box-sizing: border-box;
-  width: 178px;
-  height: 199px;
-  padding-top: 36px;
-  background-color: var(--yellow);
-  border-radius: 71px;
-  box-shadow: 0 4px 2px rgba(0, 0, 0, 0.25);
+  padding-top: 20px;
 }
 
-.logo img {
-  width: 113px;
+/* The left and right halves each get the double line underneath */
+.nav-side {
+  flex: 1;
+  margin-top: 22px;
+  padding-bottom: 12px;
+  border-bottom: 9px solid var(--black);
 }
 
 .nav-list {
   display: flex;
+  align-items: center;
   gap: 40px;
-  margin: 0;
-  padding: 40px 40px;
+  height: 87px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--black);
   list-style: none;
-  background-color: var(--yellow);
-  border-radius: 65px;
-  box-shadow: 0 4px 2px rgba(0, 0, 0, 0.25);
 }
 
-/* Big navy buttons: Passes, Lineup, and More */
+.nav-list-left {
+  padding-left: 38px;
+}
+
+.nav-list-right {
+  justify-content: flex-end;
+  padding-right: 66px;
+}
+
+.logo {
+  display: block;
+  width: 107px;
+  margin: 0 20px;
+}
+
 .nav-link {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 320px;
-  height: 113px;
-  background-color: var(--navy);
-  border: 1px solid black;
-  border-radius: 25px;
-  color: var(--white);
-  font-family: "Kanchenjunga", sans-serif;
-  font-weight: 700;
-  font-size: 56px;
+  padding: 0 30px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
 }
 
 .nav-link:hover {
-  background-color: var(--orange);
-  color: var(--yellow);
+  font-weight: 700;
 }
 
-.more-link {
-  box-shadow: 0 4px 2px rgba(0, 0, 0, 0.25);
+
+/* ---------- Header: "Other" dropdown ---------- */
+
+.other-menu {
+  position: relative;
 }
 
-/* ---------- Page content ---------- */
-.home {
-  max-width: 1512px;
-  margin: 0 auto;
-  padding-bottom: 207px;
-}
-
-/* ---------- Hero: date box on top of the big photo ---------- */
-.hero {
-  display: flex;
-  flex-direction: column;
-  padding-top: 97px;
-}
-
-.date-box {
-  position: relative; /* keeps the box in front of the photo */
-  box-sizing: border-box;
-  width: 62%;
-  margin: 0 0 0 4%;
-  padding: 40px 60px 45px 60px;
-  background-color: var(--blue);
-  border-radius: 131px;
-  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.5);
+.other-button {
+  /* display: block also hides the little default triangle */
+  display: block;
+  width: 163px;
+  height: 72px;
+  background-color: var(--navy);
+  border-radius: 21px;
   color: var(--white);
-  font-weight: 900;
-  font-size: 120px;
-  line-height: 1.2;
-  text-transform: uppercase;
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  line-height: 72px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.other-button:hover {
+  background-color: var(--red);
+}
+
+/* Stay red while the menu is open */
+.other-menu[open] .other-button {
+  background-color: var(--red);
+}
+
+.other-list {
+  position: absolute;
+  top: 84px;
+  right: 0;
+  z-index: 10;
+  width: 260px;
+  padding: 15px 0;
+  background-color: var(--beige);
+  border: 3px solid var(--black);
+  border-radius: 21px;
+  list-style: none;
+}
+
+.other-link {
+  display: block;
+  padding: 0 30px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 40px;
+  line-height: 60px;
+  text-decoration: none;
+}
+
+.other-link:hover {
+  font-weight: 700;
+}
+
+
+/* ---------- Hero: four big boxes ---------- */
+
+.hero {
+  margin-top: 64px;
+  padding: 0 16px;
+}
+
+.hero-row {
+  display: flex;
+}
+
+.hero-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  height: 500px;
+  border-radius: 50px;
 }
 
 .hero-photo {
-  width: 80%;
-  height: 805px;
-  margin: -140px 0 0 16%; /* negative top margin pulls the photo up under the date box */
+  width: 50%;
+  height: 500px;
+  border-radius: 50px;
   object-fit: cover;
 }
 
-/* ---------- Slogan row ---------- */
-.slogan-row {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 49px;
-  margin-top: 66px;
+.hero-red {
+  padding: 0 50px;
+  background-color: var(--red);
 }
 
-.star {
-  width: 162px;
+.hero-yellow {
+  padding: 0 60px;
+  background-color: var(--yellow);
 }
 
-.slogan {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-sizing: border-box;
-  width: 55%;
-  height: 174px;
-  margin: 0;
-  background-color: var(--navy);
-  border-radius: 30px;
-  color: white;
+.hero-red-title {
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 95px;
+  line-height: 115px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hero-yellow-title {
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 120px;
+  line-height: 145px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+
+/* ---------- Quote banner ---------- */
+
+.quote-banner {
+  margin-top: 142px;
+  padding: 8px 0;
+  background-color: var(--dark-blue);
+}
+
+.quote-text {
+  color: var(--white);
   font-family: "Kameron", serif;
   font-weight: 600;
-  font-size: 70px;
+  font-size: 65px;
+  line-height: 77px;
+  text-align: center;
 }
 
-/* ---------- Festival photo and map preview ---------- */
-.preview {
+
+/* ---------- Who are we? ---------- */
+
+.who-are-we {
+  padding: 30px 120px 78px 120px;
+}
+
+.who-title {
+  color: var(--yellow);
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 150px;
+  line-height: 287px;
+  text-align: center;
+  /* Thin black outline around the letters */
+  -webkit-text-stroke: 1px var(--black);
+}
+
+.who-text {
+  color: var(--black);
+  font-family: "Kameron", serif;
+  font-weight: 600;
+  font-size: 50px;
+  line-height: 59px;
+  text-align: center;
+}
+
+
+/* ---------- Color bands with photos ---------- */
+
+.band {
   display: flex;
-  flex-direction: column;
-  margin-top: 82px;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  padding: 50px 0;
 }
 
-.bunting-photo {
-  width: 63%;
-  height: 632px;
-  margin-left: 3.3%;
+.band-navy {
+  background-color: var(--navy);
+}
+
+.band-red {
+  /* Flips the order so the headline is on the left and photo on the right */
+  flex-direction: row-reverse;
+  gap: 110px;
+  background-color: var(--red);
+}
+
+.band-yellow {
+  background-color: var(--yellow);
+}
+
+.band-photo {
+  width: 613px;
+  height: 573px;
+  border-radius: 42px;
   object-fit: cover;
 }
 
-.map-preview {
-  display: block;
-  width: 49%;
-  height: 555px;
-  margin: -139px 0 0 43.3%; /* pulls the gray box up over the photo */
-  background-color: var(--gray);
-  border-radius: 81px;
+.photo-outline {
+  border: 2px solid var(--white);
+}
+
+.band-title {
+  width: 630px;
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 120px;
+  line-height: 145px;
+}
+
+.band-title-yellow {
+  color: var(--yellow);
+}
+
+.band-title-navy {
+  color: var(--navy);
+}
+
+.band-title-right {
+  width: 576px;
+  line-height: 120px;
+  text-align: right;
+}
+
+
+/* ---------- "Lookin' for more?" button ---------- */
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding: 202px 0 141px 0;
+}
+
+.more-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 495px;
+  height: 96px;
+  background-color: var(--button-blue);
+  border-radius: 18px;
+  color: var(--white);
+  font-family: "Bree Serif", serif;
+  font-size: 50px;
+  text-decoration: none;
+}
+
+.more-button:hover {
+  background-color: var(--button-orange);
+}
+
+/* The "We got you!" words are hidden until the button is hovered */
+.more-hover {
+  display: none;
+}
+
+.more-button:hover .more-normal {
+  display: none;
+}
+
+.more-button:hover .more-hover {
+  display: inline;
 }
