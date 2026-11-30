@@ -1,0 +1,640 @@
+/* ---------- Basics ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  /* Colors from the Figma design. Use them anywhere with var(--name) */
+  --beige: #eae2d7;
+  --navy: #2a324b;
+  --red: #cc3300;
+  --yellow: #fac05e;
+  --dark-blue: #182f76;
+  --button-blue: #006cbf;
+  --button-orange: #ff5400;
+  --white: #ffffff;
+  --black: #000000;
+  --gray: #595959;
+
+  margin: 0;
+  background-color: var(--beige);
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+
+/* ---------- Header: tour dates bar ---------- */
+
+.tour-dates {
+  background-color: var(--navy);
+  color: var(--white);
+  font-family: "Red Rose", serif;
+  font-weight: 700;
+  font-size: 35px;
+  line-height: 44px;
+  text-align: center;
+  padding: 52px 0 8px 0;
+}
+
+
+/* ---------- Header: navigation ---------- */
+
+.main-nav {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+/* The left and right halves each get the double line underneath */
+.nav-side {
+  flex: 1;
+  margin-top: 22px;
+  padding-bottom: 12px;
+  border-bottom: 9px solid var(--black);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 87px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--black);
+  list-style: none;
+}
+
+.nav-list-left {
+  padding-left: 38px;
+}
+
+.nav-list-right {
+  justify-content: flex-end;
+  padding-right: 66px;
+}
+
+.logo {
+  display: block;
+  width: 107px;
+  margin: 0 20px;
+}
+
+.nav-link {
+  padding: 0 30px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  font-weight: 700;
+}
+
+
+/* ---------- Header: "Other" dropdown ---------- */
+
+.other-menu {
+  position: relative;
+}
+
+/* The "Other" and "Cart" buttons share the same pill look */
+.other-button,
+.cart-button {
+  /* display: block also hides the little default triangle */
+  display: block;
+  width: 163px;
+  height: 72px;
+  background-color: var(--navy);
+  border: none;
+  border-radius: 21px;
+  color: var(--white);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  line-height: 72px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.other-button:hover,
+.cart-button:hover {
+  background-color: var(--red);
+}
+
+/* Stay red while the menu is open */
+.other-menu[open] .other-button {
+  background-color: var(--red);
+}
+
+.other-list {
+  position: absolute;
+  top: 84px;
+  right: 0;
+  z-index: 10;
+  width: 260px;
+  padding: 15px 0;
+  background-color: var(--beige);
+  border: 3px solid var(--black);
+  border-radius: 21px;
+  list-style: none;
+}
+
+.other-link {
+  display: block;
+  padding: 0 30px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 40px;
+  line-height: 60px;
+  text-decoration: none;
+}
+
+.other-link:hover {
+  font-weight: 700;
+}
+
+
+
+.bag-section {
+  display: flex;
+  gap: 20px;
+  padding: 88px 63px 0 10px;
+  font-family: "Readex Pro", sans-serif;
+}
+
+.bag-column {
+  width: 549px;
+}
+
+.summary-column {
+  width: 549px;
+}
+
+.bag-title {
+  margin: 0 0 60px 15px;
+  color: var(--black);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 63px;
+}
+
+.summary-title {
+  margin: 0 0 60px 73px;
+  color: var(--black);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 63px;
+}
+
+
+/* ---------- Bag item ---------- */
+
+.bag-item {
+  display: flex;
+  gap: 50px;
+}
+
+.bag-item-left {
+  width: 258px;
+}
+
+/* A navy box stands in for the item picture */
+.bag-item-photo {
+  width: 258px;
+  height: 208px;
+  background-color: var(--navy);
+  border-radius: 40px;
+}
+
+/* Centers the quantity box under the picture */
+.bag-quantity {
+  margin: 56px auto 0 auto;
+}
+
+/* The text is allowed to stick out past the left column, like in the design */
+.bag-item-text {
+  flex-shrink: 0;
+  color: var(--black);
+  font-size: 35px;
+  line-height: 44px;
+  white-space: nowrap;
+}
+
+.bag-item-line {
+  margin-top: 44px;
+}
+
+.bag-policy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 101px;
+  margin-top: 41px;
+  border-top: 1px solid var(--black);
+  border-bottom: 1px solid var(--black);
+  color: var(--black);
+  font-weight: 500;
+  font-size: 25px;
+}
+
+
+/* ---------- Summary ---------- */
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-right: 11px;
+  color: var(--black);
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.summary-row-bold {
+  font-weight: 600;
+}
+
+/* Keeps "$30" regular weight even on the bold Subtotal row */
+.summary-row-bold .summary-value {
+  font-weight: 400;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+  padding: 26px 11px 29px 3px;
+  border-top: 1px solid var(--black);
+  border-bottom: 1px solid var(--black);
+  color: var(--black);
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.summary-total-label {
+  font-weight: 600;
+}
+
+.bag-checkout-button {
+  display: block;
+  width: 538px;
+  height: 118px;
+  margin: 35px 0 0 2px;
+  background-color: var(--yellow);
+  border-radius: 40px;
+  color: var(--black);
+  font-weight: 600;
+  font-size: 35px;
+  line-height: 118px;
+  text-align: center;
+  text-decoration: none;
+}
+
+
+/* ---------- Explore more ---------- */
+
+.explore {
+  padding: 275px 0 260px 102px;
+  font-family: "Readex Pro", sans-serif;
+}
+
+.explore-title {
+  margin: 0 0 28px 14px;
+  color: var(--black);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 63px;
+}
+
+.explore-row {
+  display: flex;
+  gap: 121px;
+}
+
+.explore-item {
+  width: 571px;
+}
+
+.explore-photo {
+  display: block;
+  width: 571px;
+  height: 571px;
+  border: 1px solid var(--black);
+  border-radius: 44px;
+  object-fit: cover;
+}
+
+.explore-name {
+  margin-top: 28px;
+  padding-left: 16px;
+  color: var(--black);
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.explore-price {
+  margin-top: 44px;
+  padding-left: 16px;
+  color: var(--black);
+  font-size: 35px;
+  line-height: 44px;
+}
+
+
+/* =====================================================
+   CHECKOUT PAGE (cart.html)
+   ===================================================== */
+
+.checkout-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 133px;
+  padding: 88px 74px 208px 101px;
+  font-family: "Readex Pro", sans-serif;
+}
+
+.checkout-left {
+  width: 655px;
+}
+
+.checkout-right {
+  width: 549px;
+}
+
+.checkout-title,
+.payment-title,
+.bag-heading {
+  margin: 0;
+  color: var(--black);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 63px;
+}
+
+
+/* ---------- Ship / Pick up buttons ---------- */
+
+.option-row {
+  display: flex;
+  gap: 18px;
+  margin: 20px 0 0 2px;
+}
+
+.option-button {
+  width: 317px;
+  height: 106px;
+  background: none;
+  border: 4px solid var(--black);
+  border-radius: 40px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-weight: 600;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+
+/* ---------- Address and billing text ---------- */
+
+.detail-block-first {
+  margin-top: 53px;
+}
+
+/* Leaves one blank line of space, like the design */
+.detail-block-spaced {
+  margin-top: 44px;
+}
+
+.detail-heading {
+  color: var(--black);
+  font-weight: 500;
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.detail-text {
+  color: var(--gray);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.checkout-divider {
+  width: 655px;
+  margin: 76px 0 52px 0;
+  border: 0;
+  border-top: 1px solid var(--black);
+}
+
+
+/* ---------- Payment methods ---------- */
+
+.payment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 28px 0 0 76px;
+  padding: 0;
+  list-style: none;
+}
+
+.payment-item {
+  display: flex;
+  align-items: center;
+}
+
+.payment-star {
+  width: 83px;
+  height: 82px;
+}
+
+.payment-text {
+  margin-left: 12px;
+  color: var(--black);
+  font-weight: 600;
+  font-size: 35px;
+  line-height: 45px;
+}
+
+
+/* ---------- In your bag ---------- */
+
+.bag-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 9px 27px 40px 11px;
+}
+
+.edit-link {
+  color: var(--black);
+  font-weight: 500;
+  font-size: 30px;
+  text-decoration: none;
+}
+
+/* Just a line underneath, with no line above like on the Bag page */
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50px;
+  padding: 0 11px 42px 0;
+  border-bottom: 1px solid var(--black);
+  color: var(--black);
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.checkout-item {
+  display: flex;
+  margin-top: 56px;
+}
+
+/* A navy box stands in for the item picture */
+.checkout-item-photo {
+  flex-shrink: 0;
+  width: 215px;
+  height: 173px;
+  margin-left: -24px;
+  background-color: var(--navy);
+  border-radius: 40px;
+}
+
+.checkout-item-text {
+  margin-left: 17px;
+  color: var(--black);
+  font-size: 35px;
+  line-height: 44px;
+  white-space: nowrap;
+}
+
+.checkout-item-qty {
+  margin-top: 44px;
+}
+
+.continue-button {
+  display: block;
+  width: 517px;
+  height: 120px;
+  margin: 617px 0 0 1px;
+  background-color: var(--yellow);
+  border-radius: 40px;
+  color: var(--black);
+  font-weight: 600;
+  font-size: 35px;
+  line-height: 120px;
+  text-align: center;
+  text-decoration: none;
+}
+
+
+/* =====================================================
+   END PAGE (pay.html)
+   ===================================================== */
+
+.end-intro {
+  padding-top: 92px;
+  font-family: "Readex Pro", sans-serif;
+}
+
+.end-title {
+  color: var(--black);
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 75px;
+  text-align: center;
+}
+
+.end-heading {
+  margin: 0;
+  color: var(--black);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 63px;
+}
+
+
+/* ---------- Summary ---------- */
+
+.end-summary-section {
+  margin-top: 185px;
+  padding-left: 112px;
+  font-family: "Readex Pro", sans-serif;
+}
+
+.end-summary {
+  display: flex;
+  gap: 53px;
+  margin-top: 69px;
+}
+
+/* A navy box stands in for the item picture */
+.end-summary-photo {
+  flex-shrink: 0;
+  width: 472px;
+  height: 380px;
+  background-color: var(--navy);
+  border-radius: 40px;
+}
+
+.end-summary-text {
+  color: var(--black);
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.end-line {
+  margin-top: 44px;
+}
+
+.end-total {
+  font-weight: 700;
+}
+
+
+/* ---------- Explore more ---------- */
+
+.end-explore {
+  margin-top: 222px;
+  padding: 0 0 200px 121px;
+  font-family: "Readex Pro", sans-serif;
+}
+
+.end-row {
+  display: flex;
+  gap: 121px;
+  margin: 25px 0 0 6px;
+}
+
+.end-item {
+  width: 571px;
+}
+
+.end-photo {
+  display: block;
+  width: 571px;
+  height: 571px;
+  border: 1px solid var(--black);
+  border-radius: 44px;
+  object-fit: cover;
+}
+
+.end-name {
+  margin-top: 50px;
+  padding-left: 16px;
+  color: var(--black);
+  font-size: 35px;
+  line-height: 44px;
+}
+
+.end-price {
+  margin-top: 44px;
+  padding-left: 16px;
+  color: var(--black);
+  font-size: 35px;
+  line-height: 44px;
+}

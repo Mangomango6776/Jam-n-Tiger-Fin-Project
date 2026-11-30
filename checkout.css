@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  /* Colors from theFigma design. Use them anywhere with var(--name) */
+  --beige: #eae2d7;
+  --navy: #2a324b;
+  --red: #cc3300;
+  --yellow: #fac05e;
+  --dark-blue: #182f76;
+  --button-blue: #006cbf;
+  --button-orange: #ff5400;
+  --white: #ffffff;
+  --black: #000000;
+
+  margin: 0;
+  background-color: var(--beige);
+}
+
+h1, h2, p, ul {
+  margin: 0;
+}
+
+
+/* ---------- Header: tour dates bar ---------- */
+
+.tour-dates {
+  background-color: var(--navy);
+  color: var(--white);
+  font-family: "Red Rose", serif;
+  font-size: 35px;
+  line-height: 44px;
+  text-align: center;
+  padding: 52px 0 8px 0;
+}
+
+
+/* ---------- Header: navigation ---------- */
+
+.main-nav {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+/* The left and right halves each get the double line underneath */
+.nav-side {
+  flex: 1;
+  margin-top: 22px;
+  padding-bottom: 12px;
+  border-bottom: 9px solid var(--black);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 87px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--black);
+  list-style: none;
+}
+
+.nav-list-left {
+  padding-left: 38px;
+}
+
+.nav-list-right {
+  justify-content: flex-end;
+  padding-right: 66px;
+}
+
+.logo {
+  display: block;
+  width: 160px;
+  margin: 0 20px;
+}
+
+.nav-link {
+  padding: 0 30px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  font-weight: 700;
+}
+
+
+/* ---------- Header: "Other" dropdown ---------- */
+
+.other-menu {
+  position: relative;
+}
+
+.other-button {
+  /* display: block also hides the little default triangle */
+  display: block;
+  width: 163px;
+  height: 72px;
+  background-color: var(--navy);
+  border-radius: 21px;
+  color: var(--white);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  line-height: 72px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.other-button:hover {
+  background-color: var(--red);
+}
+
+/* Stay red while the menu is open */
+.other-menu[open] .other-button {
+  background-color: var(--red);
+}
+
+.other-list {
+  position: absolute;
+  top: 84px;
+  right: 0;
+  z-index: 10;
+  width: 260px;
+  padding: 15px 0;
+  background-color: var(--beige);
+  border: 3px solid var(--black);
+  border-radius: 21px;
+  list-style: none;
+}
+
+.other-link {
+  display: block;
+  padding: 0 30px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 40px;
+  line-height: 60px;
+  text-decoration: none;
+}
+
+.other-link:hover {
+  font-weight: 700;
+}

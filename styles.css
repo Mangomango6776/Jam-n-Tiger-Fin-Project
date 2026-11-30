@@ -1,6 +1,4 @@
-/* ---------- Basics ---------- */
-
-* {
+html {
   box-sizing: border-box;
 }
 
@@ -75,7 +73,7 @@ h1, h2, p, ul {
 
 .logo {
   display: block;
-  width: 107px;
+  width: 160px;
   margin: 0 20px;
 }
 
@@ -152,6 +150,7 @@ h1, h2, p, ul {
 
 /* ---------- Hero: four big boxes ---------- */
 
+
 .hero {
   margin-top: 64px;
   padding: 0 16px;
@@ -159,6 +158,8 @@ h1, h2, p, ul {
 
 .hero-row {
   display: flex;
+  max-width: 1500px;
+  margin: 0 auto;
 }
 
 .hero-box {
@@ -183,7 +184,7 @@ h1, h2, p, ul {
 }
 
 .hero-yellow {
-  padding: 0 60px;
+  padding: 0 50px;
   background-color: var(--yellow);
 }
 
@@ -191,8 +192,8 @@ h1, h2, p, ul {
   color: var(--white);
   font-family: "Inter", sans-serif;
   font-weight: 900;
-  font-size: 95px;
-  line-height: 115px;
+  font-size: 80px;
+  line-height: 100px;
   text-align: center;
   text-transform: uppercase;
 }
@@ -201,8 +202,8 @@ h1, h2, p, ul {
   color: var(--white);
   font-family: "Inter", sans-serif;
   font-weight: 900;
-  font-size: 120px;
-  line-height: 145px;
+  font-size: 80px;
+  line-height: 135px;
   text-align: center;
   text-transform: uppercase;
 }
@@ -236,7 +237,7 @@ h1, h2, p, ul {
   color: var(--yellow);
   font-family: "Inter", sans-serif;
   font-weight: 900;
-  font-size: 150px;
+  font-size: 130px;
   line-height: 287px;
   text-align: center;
   /* Thin black outline around the letters */

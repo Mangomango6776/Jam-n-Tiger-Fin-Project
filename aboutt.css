@@ -1,6 +1,6 @@
-html
+/* ---------- Basics ---------- */
 
-{
+* {
   box-sizing: border-box;
 }
 
@@ -19,6 +19,285 @@ body {
   background-color: var(--beige);
 }
 
-h1, h2, p, ul {
+h1, h2, h3, p, ul {
   margin: 0;
+}
+
+
+/* ---------- Header: tour dates bar ---------- */
+
+.tour-dates {
+  background-color: var(--navy);
+  color: var(--white);
+  font-family: "Red Rose", serif;
+  font-weight: 700;
+  font-size: 35px;
+  line-height: 44px;
+  text-align: center;
+  padding: 52px 0 8px 0;
+}
+
+
+/* ---------- Header: navigation ---------- */
+
+.main-nav {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+/* The left and right halves each get the double line underneath */
+.nav-side {
+  flex: 1;
+  margin-top: 22px;
+  padding-bottom: 12px;
+  border-bottom: 9px solid var(--black);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 87px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--black);
+  list-style: none;
+}
+
+.nav-list-left {
+  padding-left: 38px;
+}
+
+.nav-list-right {
+  justify-content: flex-end;
+  padding-right: 66px;
+}
+
+.logo {
+  display: block;
+  width: 160px;
+  margin: 0 20px;
+}
+
+.nav-link {
+  padding: 0 30px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  font-weight: 700;
+}
+
+
+/* ---------- Header: "Other" dropdown ---------- */
+
+.other-menu {
+  position: relative;
+}
+
+/* The "Other" and "Cart" buttons share the same pill look */
+.other-button,
+.cart-button {
+  /* display: block also hides the little default triangle */
+  display: block;
+  width: 163px;
+  height: 72px;
+  background-color: var(--navy);
+  border: none;
+  border-radius: 21px;
+  color: var(--white);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 35px;
+  line-height: 72px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.other-button:hover,
+.cart-button:hover {
+  background-color: var(--red);
+}
+
+/* Stay red while the menu is open */
+.other-menu[open] .other-button {
+  background-color: var(--red);
+}
+
+.other-list {
+  position: absolute;
+  top: 84px;
+  right: 0;
+  z-index: 10;
+  width: 260px;
+  padding: 15px 0;
+  background-color: var(--beige);
+  border: 3px solid var(--black);
+  border-radius: 21px;
+  list-style: none;
+}
+
+.other-link {
+  display: block;
+  padding: 0 30px;
+  color: var(--black);
+  font-family: "Readex Pro", sans-serif;
+  font-size: 40px;
+  line-height: 60px;
+  text-decoration: none;
+}
+
+.other-link:hover {
+  font-weight: 700;
+}
+
+
+/* =====================================================
+   ABOUT PAGE
+   ===================================================== */
+
+/* ---------- Big yellow titles ---------- */
+
+.about-title {
+  color: var(--yellow);
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 100px;
+  line-height: 121px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* The closing "See ya there!" uses the same style, just navy */
+.closing-title {
+  color: var(--navy);
+}
+
+
+/* ---------- Intro ---------- */
+
+.about-intro {
+  padding-top: 85px;
+}
+
+.about-text {
+  width: 1000px;
+  margin: 66px auto 0 auto;
+  color: black;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 35px;
+  line-height: 42px;
+  text-align: justify;
+}
+
+
+/* ---------- What to expect ---------- */
+
+.about-expect {
+  padding-top: 103px;
+}
+
+/* Keeps the list and the photo rows lined up on the same left edge */
+.about-column {
+  width: 1281px;
+  margin: 15px auto 0 auto;
+}
+
+.expect-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 1000px;
+  margin: 66px auto 0 auto;
+  padding-left: 40px;
+  color: black;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 50px;
+  text-align: justify;
+}
+
+
+/* ---------- Text and photo rows ---------- */
+
+.about-row {
+  display: flex;
+  width: 1281px;
+  margin: 0 auto;
+}
+
+.row-expect {
+  gap: 75px;
+  margin-top: 100px;
+}
+
+.row-tips {
+  gap: 72px;
+  margin-top: 197px;
+}
+
+.about-photo {
+  width: 600px;
+  height: 600px;
+  border-radius: 50px;
+  object-fit: cover;
+}
+
+.about-photo-tips {
+ width: 600px;
+  height: 600px;
+  border-radius: 50px;
+  object-fit: cover;
+}
+
+.row-text-expect {
+  width: 576px;
+  padding-top: 22px;
+}
+
+.row-text-tips {
+  width: 586px;
+}
+
+.row-heading {
+  margin-bottom: 61px;
+  color: var(--black);
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 50px;
+  line-height: 61px;
+}
+
+.row-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-left: 26px;
+  color: var(--black);
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 40px;
+  flex: 0 0 200px;
+}
+
+.row-list-expect {
+  gap: 35px;
+  line-height: 35px;
+}
+
+.row-list-tips {
+  line-height: 61px;
+}
+
+
+/* ---------- Closing line ---------- */
+
+.about-closing {
+  margin-top: 292px;
+  padding-bottom: 92px;
 }
